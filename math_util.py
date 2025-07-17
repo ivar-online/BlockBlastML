@@ -1,12 +1,11 @@
-from main import Vec2
-from main import board, blockChoiceArray
+# from main import Vec2
 
 
 def get_all_possible_moves(board, block_choice_array):
     """
     Returns a dict with keys 'block1', 'block2', 'block3'.
     Each value is a list of possible moves for that block.
-    Each move is a list of (x, y) tuples representing the board indices the block would occupy.
+    Each move is a set of (x, y) tuples representing the board indices the block would occupy.
     """
     moves_dict = {}
     for idx, block_drag in enumerate(block_choice_array):
@@ -25,6 +24,3 @@ def get_all_possible_moves(board, block_choice_array):
         moves_dict[f"block{idx + 1}"] = moves
     print(f"Possible moves for each block: {moves_dict}")
     return moves_dict
-
-
-get_all_possible_moves(board, blockChoiceArray)  # Example usage:
