@@ -7,7 +7,7 @@ import math
 def get_all_possible_moves(board, block_choice_array):
     """
     Returns a dict with keys 'block1', 'block2', 'block3'.
-    Each value is a list of possible moves for that block.
+    Each value is a list off possible moves for that block.
     Each move is a set of (x, y) tuples representing the board indices the block would occupy.
     """
     moves_dict = {}
@@ -25,7 +25,7 @@ def get_all_possible_moves(board, block_choice_array):
                                 occupied.append((x + dx, y + dy))
                     moves.append(tuple(occupied))
         moves_dict[f"block{idx + 1}"] = moves
-    print(f"Possible moves for each block: {moves_dict}")
+    # print(f"Possible moves for each block: {moves_dict}")
     return moves_dict
 
 
@@ -538,7 +538,7 @@ while running:
 
                 if canPlace:
                     blockChoiceArray.remove(currBlock)
-                    get_all_possible_moves(board, blockChoiceArray)
+                    moves_in_game = get_all_possible_moves(board, blockChoiceArray)
             currBlock = None
 
         board.clearRows()
